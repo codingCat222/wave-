@@ -2,7 +2,8 @@
 
 let isAdminLoggedIn = false;
 let currentAdminSection = 'dashboard';
-let products = [];
+// let products = [];
+let adminProducts = [];
 let orders = [];
 let customers = [];
 let currentProductPage = 1;
