@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Wafefit Admin Panel - Manage products, orders, and customers.">
+    <title>Wafefit - Admin Panel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-wrapper">
+    <!-- Admin Login Page -->
+    <div id="adminLoginPage">
+        <div class="admin-login">
+            <div class="login-card">
+                <div class="login-header">
+                    <h1><i class="fas fa-dumbbell"></i> WAFEFIT</h1>
+                    <p>Admin Panel Access</p>
+                </div>
+                
+                <form class="login-form" onsubmit="adminLogin(event)">
+                    <div class="form-group">
+                        <label for="adminUsername">Username</label>
+                        <input type="text" id="adminUsername" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="adminPassword">Password</label>
+                        <input type="password" id="adminPassword" class="form-control" required>
+                    </div>
+                    
+                    <div class="login-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </button>
+                        <a href="index.html" class="btn btn-text">Back to Store</a>
+                    </div>
+                    
+                    <div class="login-info" style="margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--light-gray); color: var(--gray-color); font-size: 14px;">
+                        <p><strong>Default Login:</strong></p>
+                        <p>Username: <code>admin</code></p>
+                        <p>Password: <code>wafefit2024</code></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard (Hidden by default) -->
+    <div id="adminDashboard" class="hidden">
+        <!-- Admin Header -->
+        <header class="admin-header">
+            <div class="container">
+                <nav class="admin-nav">
+                    <div class="admin-logo">
+                        <a href="index.html">
+                            <i class="fas fa-dumbbell"></i>
+                            <span>WAFEFIT ADMIN</span>
+                        </a>
+                    </div>
+                    
+                    <div class="admin-user">
+                        <div class="admin-avatar" id="adminAvatar">
+                            A
+                        </div>
+                        <div class="user-info">
+                            <div class="user-name" id="adminName">Administrator</div>
+                            <div class="user-role">Admin</div>
+                        </div>
+                        <button class="btn btn-text" onclick="adminLogout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Admin Content -->
+        <div class="admin-content">
+            <div class="container">
+                <div class="admin-layout">
+                    <!-- Sidebar -->
+                    <aside class="admin-sidebar">
+                        <ul class="sidebar-menu">
+                            <li>
+                                <a href="#" class="active" onclick="showAdminSection('dashboard')">
+                                    <i class="fas fa-tachometer-alt"></i>
+                                    <span>Dashboard</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" onclick="showAdminSection('products')">
+                                    <i class="fas fa-box"></i>
+                                    <span>Products</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" onclick="showAdminSection('orders')">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <span>Orders</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" onclick="showAdminSection('customers')">
+                                    <i class="fas fa-users"></i>
+                                    <span>Customers</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" onclick="showAdminSection('analytics')">
+                                    <i class="fas fa-chart-bar"></i>
+                                    <span>Analytics</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" onclick="showAdminSection('inventory')">
+                                    <i class="fas fa-warehouse"></i>
+                                    <span>Inventory</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" onclick="showAdminSection('settings')">
+                                    <i class="fas fa-cog"></i>
+                                    <span>Settings</span>
+                                </a>
+                            </li>
+                        </ul>
+                        
+                        <div class="sidebar-footer">
+                            <div class="store-status">
+                                <div class="status-indicator online"></div>
+                                <span>Store Online</span>
+                            </div>
+                            <button class="btn btn-text btn-small" onclick="toggleStoreStatus()">
+                                <i class="fas fa-power-off"></i> Toggle
+                            </button>
+                        </div>
+                    </aside>
+
+                    <!-- Main Content -->
+                    <main class="admin-main">
+                        <!-- Dashboard Section -->
+                        <section id="dashboardSection" class="admin-section">
+                            <div class="dashboard-header">
+                                <div class="dashboard-title">
+                                    <h1>Dashboard</h1>
+                                    <p>Welcome back, <span id="adminGreeting">Administrator</span></p>
+                                </div>
+                                <div class="dashboard-actions">
+                                    <button class="btn btn-primary" onclick="showAdminSection('products')">
+                                        <i class="fas fa-plus"></i> Add Product
+                                    </button>
+                                    <button class="btn btn-secondary" onclick="refreshDashboard()">
+                                        <i class="fas fa-sync-alt"></i> Refresh
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Stats Cards -->
+                            <div class="admin-stats" id="dashboardStats">
+                                <!-- Stats loaded dynamically -->
+                            </div>
+
+                            <!-- Recent Orders -->
+                            <div class="chart-container">
+                                <div class="chart-header">
+                                    <h3>Recent Orders</h3>
+                                    <div class="chart-actions">
+                                        <select onchange="changeOrderTimeRange(this.value)">
+                                            <option value="7">Last 7 days</option>
+                                            <option value="30">Last 30 days</option>
+                                            <option value="90">Last 90 days</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="chart-body">
+                                    <div class="table-responsive">
+                                        <table class="admin-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Order ID</th>
+                                                    <th>Customer</th>
+                                                    <th>Date</th>
+                                                    <th>Total</th>
+                                                    <th>Status</th>
+                                                    <th>Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="recentOrdersTable">
+                                                <!-- Orders loaded dynamically -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sales Chart -->
+                            <div class="chart-container">
+                                <div class="chart-header">
+                                    <h3>Sales Overview</h3>
+                                    <div class="chart-actions">
+                                        <select onchange="changeSalesChartType(this.value)">
+                                            <option value="daily">Daily</option>
+                                            <option value="weekly">Weekly</option>
+                                            <option value="monthly">Monthly</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="chart-body">
+                                    <canvas id="salesChart" height="300"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Low Stock Alert -->
+                            <div class="chart-container">
+                                <div class="chart-header">
+                                    <h3>Low Stock Products</h3>
+                                    <a href="#" onclick="showAdminSection('inventory')" class="btn btn-text">View All</a>
+                                </div>
+                                <div class="chart-body">
+                                    <div class="table-responsive">
+                                        <table class="admin-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Product</th>
+                                                    <th>SKU</th>
+                                                    <th>Category</th>
+                                                    <th>Current Stock</th>
+                                                    <th>Alert Level</th>
+                                                    <th>Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="lowStockTable">
+                                                <!-- Low stock products loaded dynamically -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Products Management Section -->
+                        <section id="productsSection" class="admin-section hidden">
+                            <div class="section-header">
+                                <h1>Product Management</h1>
+                                <div class="section-actions">
+                                    <button class="btn btn-primary" onclick="openProductModal()">
+                                        <i class="fas fa-plus"></i> Add New Product
+                                    </button>
+                                    <button class="btn btn-secondary" onclick="exportProducts()">
+                                        <i class="fas fa-download"></i> Export
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Product Filters -->
+                            <div class="toolbar">
+                                <div class="search-box">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" placeholder="Search products..." id="productSearch" onkeyup="searchProducts()">
+                                </div>
+                                <div class="filter-buttons">
+                                    <button class="filter-btn active" onclick="filterProducts('all')">All</button>
+                                    <button class="filter-btn" onclick="filterProducts('equipment')">Equipment</button>
+                                    <button class="filter-btn" onclick="filterProducts('apparel')">Apparel</button>
+                                    <button class="filter-btn" onclick="filterProducts('supplements')">Supplements</button>
+                                    <button class="filter-btn" onclick="filterProducts('accessories')">Accessories</button>
+                                </div>
+                            </div>
+
+                            <!-- Products Table -->
+                            <div class="data-grid">
+                                <div class="grid-header">
+                                    <div class="grid-info">
+                                        <span id="productsCount">0 products</span>
+                                    </div>
+                                    <div class="grid-actions">
+                                        <button class="btn btn-text" onclick="bulkDeleteProducts()">
+                                            <i class="fas fa-trash"></i> Delete Selected
+                                        </button>
+                                        <button class="btn btn-text" onclick="bulkUpdateStock()">
+                                            <i class="fas fa-warehouse"></i> Update Stock
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="grid-body">
+                                    <table class="admin-table">
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 50px;">
+                                                    <input type="checkbox" id="selectAllProducts" onchange="toggleSelectAllProducts()">
+                                                </th>
+                                                <th>Product</th>
+                                                <th>Category</th>
+                                                <th>Price</th>
+                                                <th>Stock</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="productsTable">
+                                            <!-- Products loaded dynamically -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="grid-footer">
+                                    <div class="pagination">
+                                        <button class="btn btn-text" onclick="prevProductsPage()">
+                                            <i class="fas fa-chevron-left"></i> Previous
+                                        </button>
+                                        <span id="productsPageInfo">Page 1 of 1</span>
+                                        <button class="btn btn-text" onclick="nextProductsPage()">
+                                            Next <i class="fas fa-chevron-right"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Orders Management Section -->
+                        <section id="ordersSection" class="admin-section hidden">
+                            <div class="section-header">
+                                <h1>Order Management</h1>
+                                <div class="section-actions">
+                                    <button class="btn btn-secondary" onclick="exportOrders()">
+                                        <i class="fas fa-download"></i> Export Orders
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Order Filters -->
+                            <div class="toolbar">
+                                <div class="search-box">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" placeholder="Search orders..." id="orderSearch" onkeyup="searchOrders()">
+                                </div>
+                                <div class="filter-buttons">
+                                    <button class="filter-btn active" onclick="filterOrders('all')">All</button>
+                                    <button class="filter-btn" onclick="filterOrders('pending')">Pending</button>
+                                    <button class="filter-btn" onclick="filterOrders('processing')">Processing</button>
+                                    <button class="filter-btn" onclick="filterOrders('shipped')">Shipped</button>
+                                    <button class="filter-btn" onclick="filterOrders('delivered')">Delivered</button>
+                                    <button class="filter-btn" onclick="filterOrders('cancelled')">Cancelled</button>
+                                </div>
+                            </div>
+
+                            <!-- Orders Table -->
+                            <div class="data-grid">
+                                <div class="grid-header">
+                                    <div class="grid-info">
+                                        <span id="ordersCount">0 orders</span>
+                                    </div>
+                                    <div class="grid-actions">
+                                        <button class="btn btn-text" onclick="bulkUpdateOrderStatus()">
+                                            <i class="fas fa-sync-alt"></i> Update Status
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="grid-body">
+                                    <table class="admin-table">
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 50px;">
+                                                    <input type="checkbox" id="selectAllOrders" onchange="toggleSelectAllOrders()">
+                                                </th>
+                                                <th>Order ID</th>
+                                                <th>Customer</th>
+                                                <th>Date</th>
+                                                <th>Items</th>
+                                                <th>Total</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="ordersTable">
+                                            <!-- Orders loaded dynamically -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="grid-footer">
+                                    <div class="pagination">
+                                        <button class="btn btn-text" onclick="prevOrdersPage()">
+                                            <i class="fas fa-chevron-left"></i> Previous
+                                        </button>
+                                        <span id="ordersPageInfo">Page 1 of 1</span>
+                                        <button class="btn btn-text" onclick="nextOrdersPage()">
+                                            Next <i class="fas fa-chevron-right"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Other sections (Customers, Analytics, Inventory, Settings) -->
+                        <!-- These sections would be similar in structure -->
+                        
+                    </main>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="admin-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add New Product</h3>
+                <button class="close-modal" onclick="closeProductModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="productForm" onsubmit="saveProduct(event)">
+                    <!-- Product details form -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productName">Product Name *</label>
+                            <input type="text" id="productName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productSKU">SKU *</label>
+                            <input type="text" id="productSKU" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productPrice">Price ($) *</label>
+                            <input type="number" id="productPrice" class="form-control" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productCategory">Category *</label>
+                            <select id="productCategory" class="form-control" required>
+                                <option value="">Select Category</option>
+                                <option value="equipment">Equipment</option>
+                                <option value="apparel">Apparel</option>
+                                <option value="supplements">Supplements</option>
+                                <option value="accessories">Accessories</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productStock">Stock Quantity *</label>
+                            <input type="number" id="productStock" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productBrand">Brand</label>
+                            <input type="text" id="productBrand" class="form-control">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productDescription">Description *</label>
+                        <textarea id="productDescription" class="form-control" rows="4" required></textarea>
+                    </div>
+                    
+                    <!-- Image Upload -->
+                    <div class="form-group">
+                        <label>Product Images</label>
+                        <div class="image-upload" onclick="triggerImageUpload()">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <p>Click to upload images or drag and drop</p>
+                            <p class="text-muted">PNG, JPG up to 5MB</p>
+                            <input type="file" id="imageUpload" multiple accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
+                        </div>
+                        <div class="image-preview" id="imagePreview">
+                            <!-- Uploaded images preview -->
+                        </div>
+                    </div>
+                    
+                    <!-- Variants -->
+                    <div class="form-group">
+                        <label>Product Variants</label>
+                        <div class="variants-container">
+                            <!-- Variants will be added here -->
+                        </div>
+                        <button type="button" class="btn btn-text" onclick="addVariant()">
+                            <i class="fas fa-plus"></i> Add Variant
+                        </button>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" onclick="closeProductModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Product</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="adminLoading">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/admin.js"></script>
+    <!-- Chart.js for analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>

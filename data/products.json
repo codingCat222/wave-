@@ -1,0 +1,319 @@
+[
+    {
+        "id": 1,
+        "name": "Premium Yoga Mat",
+        "price": 49.99,
+        "originalPrice": 99.99,
+        "discount": 50,
+        "category": "equipment",
+        "image": "https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        "images": [
+            "https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+            "https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+        ],
+        "description": "Non-slip premium yoga mat with carrying strap. Made from eco-friendly materials with optimal thickness for comfort and stability.",
+        "stock": 15,
+        "rating": 4.8,
+        "reviews": 234,
+        "sku": "WF-YM001",
+        "brand": "Wafefit",
+        "features": [
+            "Non-slip surface",
+            "Eco-friendly material",
+            "6mm thickness",
+            "Includes carrying strap"
+        ],
+        "variants": {
+            "colors": ["#4A90E2", "#50E3C2", "#B8E986"],
+            "sizes": ["Standard", "Extra Long"]
+        }
+    },
+    {
+        "id": 2,
+        "name": "Adjustable Dumbbells",
+        "price": 199.99,
+        "originalPrice": 299.99,
+        "discount": 33,
+        "category": "equipment",
+        "image": "https://images.unsplash.com/photo-1534367507877-0edd93bd013b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        "images": [
+            "https://images.unsplash.com/photo-1534367507877-0edd93bd013b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+        ],
+        "description": "Space-saving adjustable dumbbell set 5-50lbs. Quick-change weight system for efficient workouts.",
+        "stock": 8,
+        "rating": 4.9,
+        "reviews": 189,
+        "sku": "WF-DB002",
+        "brand": "PowerMax",
+        "features": [
+            "5-50lbs adjustable",
+            "Quick-change system",
+            "Compact design",
+            "Premium steel construction"
+        ],
+        "variants": {
+            "colors": ["#000000", "#808080"],
+            "sizes": ["5-25lbs", "10-50lbs"]
+        }
+    },
+    {
+        "id": 3,
+        "name": "Fitness Tracker Pro",
+        "price": 89.99,
+        "category": "accessories",
+        "image": "https://images.unsplash.com/photo-1576243345690-4e4b79b63288?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        "images": [
+            "https://images.unsplash.com/photo-1576243345690-4e4b79b63288?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+        ],
+        "description": "Waterproof fitness tracker with heart rate monitor, GPS, and 7-day battery life.",
+        "stock": 25,
+        "rating": 4.5,
+        "reviews": 456,
+        "sku": "WF-FT003",
+        "brand": "FitTech",
+        "features": [
+            "Heart rate monitor",
+            "Waterproof",
+            "GPS tracking",
+            "7-day battery"
+        ],
+        "variants": {
+            "colors": ["#000000", "#FF2D55", "#4CD964"],
+            "sizes": ["Small", "Medium", "Large"]
+        }
+    },
+    {
+        "id": 4,
+        "name": "Performance Tank Top",
+        "price": 29.99,
+        "category": "apparel",
+        "image": "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        "images": [
+            "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+        ],
+        "description": "Breathable moisture-wicking tank top with UV protection. Perfect for intense workouts.",
+        "stock": 30,
+        "rating": 4.7,
+        "reviews": 321,
+        "sku": "WF-TT004",
+        "brand": "Wafefit Apparel",
+        "features": [
+            "Moisture-wicking",
+            "UV protection",
+            "Breathable fabric",
+            "Flatlock seams"
+        ],
+        "variants": {
+            "colors": ["#FFFFFF", "#000000", "#FF3B30", "#007AFF"],
+            "sizes": ["S", "M", "L", "XL", "XXL"]
+        }
+    },
+    {
+        "id": 5,
+        "name": "Whey Protein Powder",
+        "price": 39.99,
+        "category": "supplements",
+        "image": "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        "images": [
+            "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+        ],
+        "description": "Premium whey protein powder, chocolate flavor, 2lbs. 24g protein per serving.",
+        "stock": 40,
+        "rating": 4.6,
+        "reviews": 543,
+        "sku": "WF-WP005",
+        "brand": "MuscleFuel",
+        "features": [
+            "24g protein per serving",
+            "Chocolate flavor",
+            "2lbs container",
+            "Fast absorption"
+        ],
+        "variants": {
+            "colors": [],
+            "sizes": ["2lbs", "5lbs", "10lbs"]
+        }
+    },
+    {
+        "id": 6,
+        "name": "Resistance Bands Set",
+        "price": 34.99,
+        "category": "equipment",
+        "image": "https://images.unsplash.com/photo-1595079676339-1534804b8e6d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        "images": [
+            "https://images.unsplash.com/photo-1595079676339-1534804b8e6d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+        ],
+        "description": "5-piece resistance bands set with handles and door anchor. Multiple resistance levels.",
+        "stock": 22,
+        "rating": 4.4,
+        "reviews": 198,
+        "sku": "WF-RB006",
+        "brand": "FlexBand",
+        "features": [
+            "5 resistance levels",
+            "Includes handles",
+            "Door anchor",
+            "Travel bag"
+        ],
+        "variants": {
+            "colors": ["#FF9500", "#FF2D55", "#5856D6"],
+            "sizes": ["Light", "Medium", "Heavy"]
+        }
+    },
+    {
+        "id": 7,
+        "name": "Running Shoes Pro",
+        "price": 119.99,
+        "category": "apparel",
+        "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        "images": [
+            "https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+        ],
+        "description": "Lightweight running shoes with advanced cushioning and breathable mesh upper.",
+        "stock": 12,
+        "rating": 4.8,
+        "reviews": 276,
+        "sku": "WF-RS007",
+        "brand": "RunMaster",
+        "features": [
+            "Advanced cushioning",
+            "Breathable mesh",
+            "Lightweight design",
+            "Durable outsole"
+        ],
+        "variants": {
+            "colors": ["#000000", "#FFFFFF", "#FF3B30", "#007AFF"],
+            "sizes": ["7", "8", "9", "10", "11", "12"]
+        }
+    },
+    {
+        "id": 8,
+        "name": "Foam Roller",
+        "price": 24.99,
+        "category": "accessories",
+        "image": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        "images": [
+            "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+        ],
+        "description": "High-density foam roller for muscle recovery and myofascial release.",
+        "stock": 18,
+        "rating": 4.3,
+        "reviews": 145,
+        "sku": "WF-FR008",
+        "brand": "RecoveryPro",
+        "features": [
+            "High-density foam",
+            "36 inches long",
+            "Textured surface",
+            "Portable"
+        ],
+        "variants": {
+            "colors": ["#000000", "#808080", "#D1D1D6"],
+            "sizes": ["12-inch", "24-inch", "36-inch"]
+        }
+    },
+    {
+        "id": 9,
+        "name": "Jump Rope Pro",
+        "price": 19.99,
+        "category": "equipment",
+        "image": "https://images.unsplash.com/photo-1598974357801-cbca100e5d10?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        "images": [
+            "https://images.unsplash.com/photo-1598974357801-cbca100e5d10?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+        ],
+        "description": "Speed jump rope with ball bearings and adjustable length. Perfect for cardio workouts.",
+        "stock": 35,
+        "rating": 4.6,
+        "reviews": 89,
+        "sku": "WF-JR009",
+        "brand": "SpeedRope",
+        "features": [
+            "Ball bearing system",
+            "Adjustable length",
+            "Lightweight handles",
+            "Carrying case"
+        ],
+        "variants": {
+            "colors": ["#FF3B30", "#007AFF", "#000000"],
+            "sizes": ["Standard", "Professional"]
+        }
+    },
+    {
+        "id": 10,
+        "name": "Gym Bag Elite",
+        "price": 49.99,
+        "category": "accessories",
+        "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        "images": [
+            "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+        ],
+        "description": "Large capacity gym bag with separate compartments for shoes and wet clothes.",
+        "stock": 20,
+        "rating": 4.7,
+        "reviews": 167,
+        "sku": "WF-GB010",
+        "brand": "GearUp",
+        "features": [
+            "Multiple compartments",
+            "Shoe compartment",
+            "Water-resistant",
+            "Laptop sleeve"
+        ],
+        "variants": {
+            "colors": ["#000000", "#808080", "#A2845E"],
+            "sizes": ["30L", "40L", "50L"]
+        }
+    },
+    {
+        "id": 11,
+        "name": "Pre-Workout Energizer",
+        "price": 29.99,
+        "category": "supplements",
+        "image": "https://images.unsplash.com/photo-1594736797933-d083d2d8c5d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        "images": [
+            "https://images.unsplash.com/photo-1594736797933-d083d2d8c5d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+        ],
+        "description": "Powerful pre-workout supplement with caffeine and beta-alanine for energy and focus.",
+        "stock": 28,
+        "rating": 4.5,
+        "reviews": 234,
+        "sku": "WF-PW011",
+        "brand": "EnergyMax",
+        "features": [
+            "Caffeine 200mg",
+            "Beta-alanine",
+            "Citrulline malate",
+            "Fruit punch flavor"
+        ],
+        "variants": {
+            "colors": [],
+            "sizes": ["20 servings", "40 servings", "60 servings"]
+        }
+    },
+    {
+        "id": 12,
+        "name": "Weightlifting Gloves",
+        "price": 22.99,
+        "category": "accessories",
+        "image": "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        "images": [
+            "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+        ],
+        "description": "Padded weightlifting gloves with wrist support and breathable mesh.",
+        "stock": 45,
+        "rating": 4.4,
+        "reviews": 189,
+        "sku": "WF-WG012",
+        "brand": "GripMaster",
+        "features": [
+            "Padded palms",
+            "Wrist support",
+            "Breathable mesh",
+            "Hook and loop closure"
+        ],
+        "variants": {
+            "colors": ["#000000", "#FF9500", "#FF2D55"],
+            "sizes": ["S", "M", "L", "XL"]
+        }
+    }
+]

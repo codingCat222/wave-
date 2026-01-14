@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wafefit - Customer Support Chat</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chat.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="chat-container" id="chatContainer">
+        <!-- Chat Header -->
+        <div class="chat-header">
+            <div class="chat-title">
+                <div class="chat-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                    <h3>Wafefit Assistant</h3>
+                    <div class="chat-status">
+                        <span class="status-indicator online"></span>
+                        Online • AI Assistant
+                    </div>
+                </div>
+            </div>
+            <div class="chat-actions">
+                <button class="chat-action-btn" onclick="toggleVoiceMode()" title="Voice Mode">
+                    <i class="fas fa-microphone" id="voiceIcon"></i>
+                </button>
+                <button class="chat-action-btn" onclick="clearChat()" title="Clear Chat">
+                    <i class="fas fa-trash"></i>
+                </button>
+                <button class="chat-action-btn" onclick="closeChat()" title="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Chat Messages -->
+        <div class="chat-messages" id="chatMessages">
+            <!-- Welcome Message -->
+            <div class="message-container">
+                <div class="message message-bot">
+                    <div class="message-content">
+                        <p>Hello! 👋 I'm your Wafefit Assistant. I can help you with:</p>
+                        <ul style="margin: 10px 0 10px 20px;">
+                            <li>Product information & recommendations</li>
+                            <li>Order status & tracking</li>
+                            <li>Shipping & delivery questions</li>
+                            <li>Returns & refunds</li>
+                            <li>Store policies</li>
+                            <li>Fitness advice</li>
+                        </ul>
+                        <p>What can I help you with today?</p>
+                    </div>
+                    <div class="message-time">Just now</div>
+                </div>
+            </div>
+
+            <!-- Quick Suggestions -->
+            <div class="message-container">
+                <div class="quick-replies">
+                    <button class="quick-reply" onclick="sendQuickReply('Show me fitness equipment')">
+                        <i class="fas fa-dumbbell"></i> Fitness Equipment
+                    </button>
+                    <button class="quick-reply" onclick="sendQuickReply('Track my order')">
+                        <i class="fas fa-shipping-fast"></i> Track Order
+                    </button>
+                    <button class="quick-reply" onclick="sendQuickReply('What are your shipping policies?')">
+                        <i class="fas fa-truck"></i> Shipping Info
+                    </button>
+                    <button class="quick-reply" onclick="sendQuickReply('Tell me about returns')">
+                        <i class="fas fa-exchange-alt"></i> Returns Policy
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Voice Recording Indicator -->
+        <div class="voice-recording" id="voiceRecording">
+            <div class="recording-indicator">
+                <div class="recording-dot"></div>
+                <span>Listening...</span>
+            </div>
+            <div class="recording-timer" id="recordingTimer">00:00</div>
+            <div class="recording-actions">
+                <button class="btn btn-danger btn-small" onclick="stopVoiceRecording()">
+                    <i class="fas fa-stop"></i> Stop
+                </button>
+            </div>
+        </div>
+
+        <!-- Chat Suggestions -->
+        <div class="chat-suggestions" id="chatSuggestions">
+            <div class="suggestions-title">Popular Questions</div>
+            <div class="suggestion-chips">
+                <button class="suggestion-chip" onclick="sendSuggestion('Who owns Wafefit?')">
+                    Who owns Wafefit?
+                </button>
+                <button class="suggestion-chip" onclick="sendSuggestion('What are your store hours?')">
+                    Store hours
+                </button>
+                <button class="suggestion-chip" onclick="sendSuggestion('Do you offer international shipping?')">
+                    International shipping
+                </button>
+                <button class="suggestion-chip" onclick="sendSuggestion('What payment methods do you accept?')">
+                    Payment methods
+                </button>
+            </div>
+        </div>
+
+        <!-- Chat Input -->
+        <div class="chat-input-container">
+            <div class="input-area">
+                <textarea class="message-input" id="messageInput" 
+                          placeholder="Type your message here..." 
+                          rows="1"
+                          onkeydown="handleInputKeydown(event)"></textarea>
+                <div class="input-actions">
+                    <button class="input-action-btn" onclick="attachFile()" title="Attach File">
+                        <i class="fas fa-paperclip"></i>
+                    </button>
+                    <button class="input-action-btn" onclick="toggleEmojiPicker()" title="Emoji">
+                        <i class="far fa-smile"></i>
+                    </button>
+                    <button class="input-action-btn" id="voiceToggleBtn" onclick="startVoiceRecording()" title="Voice Message">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <button class="input-action-btn btn-send" onclick="sendMessage()" title="Send">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emoji Picker (Hidden by default) -->
+    <div class="emoji-picker" id="emojiPicker">
+        <div class="emoji-categories">
+            <button class="emoji-category active" onclick="showEmojiCategory('smileys')">😀</button>
+            <button class="emoji-category" onclick="showEmojiCategory('people')">👨‍👩‍👧‍👦</button>
+            <button class="emoji-category" onclick="showEmojiCategory('nature')">🐶</button>
+            <button class="emoji-category" onclick="showEmojiCategory('food')">🍕</button>
+            <button class="emoji-category" onclick="showEmojiCategory('activities')">⚽</button>
+        </div>
+        <div class="emoji-grid" id="emojiGrid">
+            <!-- Emojis will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Product Cards Modal -->
+    <div class="product-modal" id="productModal">
+        <div class="product-modal-content">
+            <div class="product-modal-header">
+                <h3>Recommended Products</h3>
+                <button class="close-modal" onclick="closeProductModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="product-modal-body" id="productModalBody">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/chat.js"></script>
+</body>
+</html>

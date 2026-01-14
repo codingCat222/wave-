@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse our wide selection of fitness products at Wafefit. Find equipment, apparel, supplements, and accessories for your fitness journey.">
+    <meta name="keywords" content="fitness products, workout equipment, sports supplements, exercise gear, gym accessories">
+    <title>Wavefit - All Products | Fitness Equipment & Apparel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/product.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-dumbbell"></i>
+                        <span class="logo-text">WAFEFIT</span>
+                    </a>
+                </div>
+                <div class="header-search">
+                    <form id="searchForm" onsubmit="searchProducts(event)">
+                        <input type="text" placeholder="Search products..." id="searchInput" name="search">
+                        <button type="submit"><i class="fas fa-search"></i></button>
+                    </form>
+                </div>
+                <div class="header-actions">
+                    <a href="cart.html" class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                    <a href="admin.html" class="admin-icon" title="Admin Panel">
+                        <i class="fas fa-user-cog"></i>
+                    </a>
+                    <button class="mobile-menu-btn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="products.html" class="active"><i class="fas fa-store"></i> Products</a></li>
+                    <li class="dropdown">
+                        <a href="#"><i class="fas fa-dumbbell"></i> Categories <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="#" onclick="filterByCategory('equipment')">Fitness Equipment</a>
+                            <a href="#" onclick="filterByCategory('apparel')">Workout Apparel</a>
+                            <a href="#" onclick="filterByCategory('supplements')">Supplements</a>
+                            <a href="#" onclick="filterByCategory('accessories')">Accessories</a>
+                        </div>
+                    </li>
+                    <li><a href="#"><i class="fas fa-fire"></i> Hot Deals</a></li>
+                    <li><a href="#"><i class="fas fa-info-circle"></i> About</a></li>
+                    <li><a href="#"><i class="fas fa-phone"></i> Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav">
+        <div class="mobile-nav-header">
+            <div class="logo">
+                <a href="index.html">
+                    <i class="fas fa-dumbbell"></i>
+                    <span class="logo-text">WAFEFIT</span>
+                </a>
+            </div>
+            <button class="close-mobile-menu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="mobile-nav-links">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="products.html"><i class="fas fa-store"></i> Products</a></li>
+            <li><a href="#" onclick="filterByCategory('equipment')"><i class="fas fa-dumbbell"></i> Equipment</a></li>
+            <li><a href="#" onclick="filterByCategory('apparel')"><i class="fas fa-tshirt"></i> Apparel</a></li>
+            <li><a href="#" onclick="filterByCategory('supplements')"><i class="fas fa-capsules"></i> Supplements</a></li>
+            <li><a href="#" onclick="filterByCategory('accessories')"><i class="fas fa-running"></i> Accessories</a></li>
+            <li><a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+            <li><a href="admin.html"><i class="fas fa-user-cog"></i> Admin</a></li>
+        </ul>
+    </div>
+
+    <!-- Breadcrumbs -->
+    <div class="container">
+        <div class="breadcrumbs">
+            <a href="index.html">Home</a>
+            <span class="separator">/</span>
+            <span>Products</span>
+        </div>
+    </div>
+
+    <!-- Products Page Content -->
+    <main class="products-page">
+        <div class="container">
+            <div class="page-header">
+                <h1>All Products</h1>
+                <p>Discover our curated collection of premium fitness products</p>
+            </div>
+
+            <div class="products-layout">
+                <!-- Filters Sidebar -->
+                <aside class="filters-sidebar">
+                    <h3>Filters</h3>
+                    
+                    <!-- Category Filter -->
+                    <div class="filter-group">
+                        <h4>Category</h4>
+                        <ul class="filter-options">
+                            <li>
+                                <label>
+                                    <input type="checkbox" name="category" value="equipment" checked>
+                                    <span>Equipment</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input type="checkbox" name="category" value="apparel" checked>
+                                    <span>Apparel</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input type="checkbox" name="category" value="supplements" checked>
+                                    <span>Supplements</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input type="checkbox" name="category" value="accessories" checked>
+                                    <span>Accessories</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Price Filter -->
+                    <div class="filter-group">
+                        <h4>Price Range</h4>
+                        <div class="price-range">
+                            <div class="slider">
+                                <div class="progress"></div>
+                            </div>
+                            <div class="range-input">
+                                <input type="range" class="range-min" min="0" max="1000" value="0" step="1">
+                                <input type="range" class="range-max" min="0" max="1000" value="1000" step="1">
+                            </div>
+                            <div class="price-input">
+                                <div class="price-field">
+                                    <span>$</span>
+                                    <input type="number" class="input-min" value="0">
+                                </div>
+                                <span>-</span>
+                                <div class="price-field">
+                                    <span>$</span>
+                                    <input type="number" class="input-max" value="1000">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rating Filter -->
+                    <div class="filter-group">
+                        <h4>Rating</h4>
+                        <ul class="filter-options">
+                            <li>
+                                <label>
+                                    <input type="checkbox" name="rating" value="4">
+                                    <span>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i> & Above
+                                    </span>
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input type="checkbox" name="rating" value="3">
+                                    <span>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        <i class="far fa-star"></i> & Above
+                                    </span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Stock Filter -->
+                    <div class="filter-group">
+                        <h4>Availability</h4>
+                        <ul class="filter-options">
+                            <li>
+                                <label>
+                                    <input type="checkbox" name="stock" value="in-stock" checked>
+                                    <span>In Stock</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input type="checkbox" name="stock" value="low-stock">
+                                    <span>Low Stock</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button class="btn btn-primary btn-block" onclick="applyFilters()">Apply Filters</button>
+                    <button class="btn btn-outline btn-block mt-2" onclick="resetFilters()">Reset All</button>
+                </aside>
+
+                <!-- Products Grid -->
+                <div class="products-main">
+                    <div class="products-header">
+                        <div class="products-info">
+                            <span id="productsCount">12 Products</span>
+                        </div>
+                        <div class="products-sort">
+                            <label for="sortSelect">Sort by:</label>
+                            <select id="sortSelect" onchange="sortProducts()">
+                                <option value="default">Default</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="rating">Highest Rated</option>
+                                <option value="newest">Newest First</option>
+                                <option value="popular">Most Popular</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="products-grid" id="productsGrid">
+                        <!-- Products will be loaded here -->
+                    </div>
+
+                    <!-- Loading Spinner -->
+                    <div class="loading-spinner-container" id="loadingSpinner" style="display: none;">
+                        <div class="loading-spinner"></div>
+                        <p>Loading products...</p>
+                    </div>
+
+                    <!-- No Results -->
+                    <div class="no-results" id="noResults" style="display: none;">
+                        <i class="fas fa-search"></i>
+                        <h3>No products found</h3>
+                        <p>Try adjusting your filters or search terms</p>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination" id="pagination">
+                        <a href="#" class="page-link prev disabled">
+                            <i class="fas fa-chevron-left"></i>
+                        </a>
+                        <a href="#" class="page-link active">1</a>
+                        <a href="#" class="page-link">2</a>
+                        <a href="#" class="page-link">3</a>
+                        <a href="#" class="page-link next">
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">
+                        <a href="index.html">
+                            <i class="fas fa-dumbbell"></i>
+                            <span class="logo-text">WAFEFIT</span>
+                        </a>
+                    </div>
+                    <p>Your premier destination for premium fitness equipment and apparel. Elevate your fitness journey with us.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                        <li><a href="admin.html">Admin</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="#" onclick="filterByCategory('equipment')">Fitness Equipment</a></li>
+                        <li><a href="#" onclick="filterByCategory('apparel')">Workout Apparel</a></li>
+                        <li><a href="#" onclick="filterByCategory('supplements')">Supplements</a></li>
+                        <li><a href="#" onclick="filterByCategory('accessories')">Accessories</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Fitness Street, City, State 10001</li>
+                        <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                        <li><i class="fas fa-envelope"></i> support@wafefit.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Wafefit. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Shipping Policy</a>
+                    <a href="#">Returns</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot Button -->
+    <button class="chatbot-toggle" onclick="openChat()">
+        <i class="fas fa-comment-dots"></i>
+        <span class="chat-notification">1</span>
+    </button>
+
+    <!-- Quick View Modal -->
+    <div id="quickViewModal" class="quick-view-modal">
+        <!-- Content loaded dynamically -->
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+
+
+    <!-- Add this right before </body> -->
+<script>
+// ===== INLINE PRODUCT DATA TO AVOID CORS =====
+const inlineProducts = [
+    {
+        "id": 1,
+        "name": "Premium Yoga Mat",
+        "price": 49.99,
+        "originalPrice": 99.99,
+        "discount": 50,
+        "category": "equipment",
+        "image": "https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        "description": "Non-slip premium yoga mat with carrying strap. Made from eco-friendly materials.",
+        "stock": 15,
+        "rating": 4.8,
+        "reviews": 234,
+        "sku": "WF-YM001",
+        "brand": "Wafefit",
+        "features": ["Non-slip surface", "Eco-friendly material", "6mm thickness", "Includes carrying strap"]
+    },
+    {
+        "id": 2,
+        "name": "Adjustable Dumbbells",
+        "price": 199.99,
+        "originalPrice": 299.99,
+        "discount": 33,
+        "category": "equipment",
+        "image": "https://images.unsplash.com/photo-1534367507877-0edd93bd013b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        "description": "Space-saving adjustable dumbbell set 5-50lbs. Quick-change weight system.",
+        "stock": 8,
+        "rating": 4.9,
+        "reviews": 189,
+        "sku": "WF-DB002",
+        "brand": "PowerMax",
+        "features": ["5-50lbs adjustable", "Quick-change system", "Compact design", "Premium steel"]
+    },
+    {
+        "id": 3,
+        "name": "Fitness Tracker Pro",
+        "price": 89.99,
+        "category": "accessories",
+        "image": "https://images.unsplash.com/photo-1576243345690-4e4b79b63288?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        "description": "Waterproof fitness tracker with heart rate monitor, GPS, and 7-day battery life.",
+        "stock": 25,
+        "rating": 4.5,
+        "reviews": 456,
+        "sku": "WF-FT003",
+        "brand": "FitTech",
+        "features": ["Heart rate monitor", "Waterproof", "GPS tracking", "7-day battery"]
+    },
+    {
+        "id": 4,
+        "name": "Performance Tank Top",
+        "price": 29.99,
+        "category": "apparel",
+        "image": "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        "description": "Breathable moisture-wicking tank top with UV protection. Perfect for intense workouts.",
+        "stock": 30,
+        "rating": 4.7,
+        "reviews": 321,
+        "sku": "WF-TT004",
+        "brand": "Wafefit Apparel",
+        "features": ["Moisture-wicking", "UV protection", "Breathable fabric", "Flatlock seams"]
+    },
+    {
+        "id": 5,
+        "name": "Whey Protein Powder",
+        "price": 39.99,
+        "category": "supplements",
+        "image": "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        "description": "Premium whey protein powder, chocolate flavor, 2lbs. 24g protein per serving.",
+        "stock": 40,
+        "rating": 4.6,
+        "reviews": 543,
+        "sku": "WF-WP005",
+        "brand": "MuscleFuel",
+        "features": ["24g protein per serving", "Chocolate flavor", "2lbs container", "Fast absorption"]
+    },
+    {
+        "id": 6,
+        "name": "Resistance Bands Set",
+        "price": 34.99,
+        "category": "equipment",
+        "image": "https://images.unsplash.com/photo-1595079676339-1534804b8e6d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        "description": "5-piece resistance bands set with handles and door anchor. Multiple resistance levels.",
+        "stock": 22,
+        "rating": 4.4,
+        "reviews": 198,
+        "sku": "WF-RB006",
+        "brand": "FlexBand",
+        "features": ["5 resistance levels", "Includes handles", "Door anchor", "Travel bag"]
+    },
+    {
+        "id": 7,
+        "name": "Running Shoes Pro",
+        "price": 119.99,
+        "category": "apparel",
+        "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        "description": "Lightweight running shoes with advanced cushioning and breathable mesh upper.",
+        "stock": 12,
+        "rating": 4.8,
+        "reviews": 276,
+        "sku": "WF-RS007",
+        "brand": "RunMaster",
+        "features": ["Advanced cushioning", "Breathable mesh", "Lightweight design", "Durable outsole"]
+    },
+    {
+        "id": 8,
+        "name": "Foam Roller",
+        "price": 24.99,
+        "category": "accessories",
+        "image": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        "description": "High-density foam roller for muscle recovery and myofascial release.",
+        "stock": 18,
+        "rating": 4.3,
+        "reviews": 145,
+        "sku": "WF-FR008",
+        "brand": "RecoveryPro",
+        "features": ["High-density foam", "36 inches long", "Textured surface", "Portable"]
+    },
+    {
+        "id": 9,
+        "name": "Jump Rope Pro",
+        "price": 19.99,
+        "category": "equipment",
+        "image": "https://images.unsplash.com/photo-1598974357801-cbca100e5d10?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        "description": "Speed jump rope with ball bearings and adjustable length. Perfect for cardio workouts.",
+        "stock": 35,
+        "rating": 4.6,
+        "reviews": 89,
+        "sku": "WF-JR009",
+        "brand": "SpeedRope",
+        "features": ["Ball bearing system", "Adjustable length", "Lightweight handles", "Carrying case"]
+    },
+    {
+        "id": 10,
+        "name": "Gym Bag Elite",
+        "price": 49.99,
+        "category": "accessories",
+        "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        "description": "Large capacity gym bag with separate compartments for shoes and wet clothes.",
+        "stock": 20,
+        "rating": 4.7,
+        "reviews": 167,
+        "sku": "WF-GB010",
+        "brand": "GearUp",
+        "features": ["Multiple compartments", "Shoe compartment", "Water-resistant", "Laptop sleeve"]
+    },
+    {
+        "id": 11,
+        "name": "Pre-Workout Energizer",
+        "price": 29.99,
+        "category": "supplements",
+        "image": "https://images.unsplash.com/photo-1594736797933-d083d2d8c5d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        "description": "Powerful pre-workout supplement with caffeine and beta-alanine for energy and focus.",
+        "stock": 28,
+        "rating": 4.5,
+        "reviews": 234,
+        "sku": "WF-PW011",
+        "brand": "EnergyMax",
+        "features": ["Caffeine 200mg", "Beta-alanine", "Citrulline malate", "Fruit punch flavor"]
+    },
+    {
+        "id": 12,
+        "name": "Weightlifting Gloves",
+        "price": 22.99,
+        "category": "accessories",
+        "image": "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+        "description": "Padded weightlifting gloves with wrist support and breathable mesh.",
+        "stock": 45,
+        "rating": 4.4,
+        "reviews": 189,
+        "sku": "WF-WG012",
+        "brand": "GripMaster",
+        "features": ["Padded palms", "Wrist support", "Breathable mesh", "Hook and loop closure"]
+    }
+];
+
+// Load products immediately
+document.addEventListener('DOMContentLoaded', function() {
+    if (window.location.pathname.includes('products.html')) {
+        // Initialize products page with inline data
+        window.allProducts = inlineProducts;
+        window.filteredProducts = [...inlineProducts];
+        window.currentPage = 1;
+        window.productsPerPage = 8;
+        window.currentFilters = {
+            categories: ['equipment', 'apparel', 'supplements', 'accessories'],
+            minPrice: 0,
+            maxPrice: 1000,
+            minRating: 0,
+            stockStatus: ['in-stock']
+        };
+        window.currentSort = 'default';
+        window.searchQuery = '';
+        
+        // Display products
+        displayProducts();
+        initFilters();
+        initPriceSlider();
+        updateProductsCount();
+        updatePagination();
+        
+        console.log('Products loaded from inline data');
+    }
+});
+
+// Basic display function
+function displayProducts() {
+    const productsGrid = document.getElementById('productsGrid');
+    if (!productsGrid) return;
+    
+    // Calculate pagination
+    const startIndex = (currentPage - 1) * productsPerPage;
+    const endIndex = startIndex + productsPerPage;
+    const productsToShow = filteredProducts.slice(startIndex, endIndex);
+    
+    productsGrid.innerHTML = '';
+    
+    productsToShow.forEach(product => {
+        const productCard = createProductCard(product);
+        productsGrid.appendChild(productCard);
+    });
+}
+
+function createProductCard(product) {
+    const div = document.createElement('div');
+    div.className = 'product-card';
+    div.setAttribute('data-product-id', product.id);
+    div.innerHTML = `
+        ${product.discount ? `<div class="product-badge">${product.discount}% OFF</div>` : ''}
+        <div class="product-image">
+            <img src="${product.image}" alt="${product.name}" loading="lazy">
+            <div class="product-actions">
+                <button class="action-btn" onclick="addToCart(${product.id})" title="Add to Cart">
+                    <i class="fas fa-cart-plus"></i>
+                </button>
+                <button class="action-btn" onclick="toggleWishlist(${product.id})" title="Add to Wishlist">
+                    <i class="far fa-heart"></i>
+                </button>
+                <button class="action-btn" onclick="quickView(${product.id})" title="Quick View">
+                    <i class="fas fa-eye"></i>
+                </button>
+            </div>
+        </div>
+        <div class="product-info">
+            <div class="product-category">${product.category}</div>
+            <h3 class="product-title">
+                <a href="product-detail.html?id=${product.id}">${product.name}</a>
+            </h3>
+            <p class="product-description">${product.description.substring(0, 60)}...</p>
+            <div class="product-price">
+                <span class="current-price">$${product.price.toFixed(2)}</span>
+                ${product.originalPrice ? `<span class="original-price">$${product.originalPrice.toFixed(2)}</span>` : ''}
+            </div>
+            <div class="product-stock ${getStockClass(product.stock)}">
+                ${getStockText(product.stock)}
+            </div>
+            <div class="rating">
+                <div class="stars">
+                    ${getStarRating(product.rating)}
+                </div>
+                <span class="rating-count">(${product.reviews})</span>
+            </div>
+            <button class="btn btn-primary btn-block" onclick="addToCart(${product.id})" ${product.stock <= 0 ? 'disabled' : ''}>
+                <i class="fas fa-cart-plus"></i> Add to Cart
+            </button>
+        </div>
+    `;
+    return div;
+}
+
+function getStockClass(stock) {
+    if (stock > 10) return 'in-stock';
+    if (stock > 0) return 'low-stock';
+    return 'out-stock';
+}
+
+function getStockText(stock) {
+    if (stock > 10) return 'In Stock';
+    if (stock > 0) return `Low Stock (${stock})`;
+    return 'Out of Stock';
+}
+
+function getStarRating(rating) {
+    let stars = '';
+    const fullStars = Math.floor(rating);
+    const hasHalfStar = rating % 1 >= 0.5;
+    
+    for (let i = 1; i <= 5; i++) {
+        if (i <= fullStars) {
+            stars += '<i class="fas fa-star"></i>';
+        } else if (i === fullStars + 1 && hasHalfStar) {
+            stars += '<i class="fas fa-star-half-alt"></i>';
+        } else {
+            stars += '<i class="far fa-star"></i>';
+        }
+    }
+    return stars;
+}
+
+function addToCart(productId) {
+    alert('Add to cart functionality will work when main.js is loaded');
+}
+
+function quickView(productId) {
+    alert('Quick view functionality will work when main.js is loaded');
+}
+
+// Export functions
+window.filterByCategory = function(category) {
+    // Simple category filter
+    filteredProducts = allProducts.filter(product => product.category === category);
+    currentPage = 1;
+    displayProducts();
+    updateProductsCount();
+    updatePagination();
+};
+
+window.applyFilters = function() {
+    // Simple filter implementation
+    const searchInput = document.getElementById('searchInput');
+    if (searchInput && searchInput.value) {
+        const searchTerm = searchInput.value.toLowerCase();
+        filteredProducts = allProducts.filter(product => 
+            product.name.toLowerCase().includes(searchTerm) || 
+            product.description.toLowerCase().includes(searchTerm)
+        );
+    } else {
+        filteredProducts = [...allProducts];
+    }
+    currentPage = 1;
+    displayProducts();
+    updateProductsCount();
+    updatePagination();
+};
+
+window.resetFilters = function() {
+    filteredProducts = [...allProducts];
+    currentPage = 1;
+    const searchInput = document.getElementById('searchInput');
+    if (searchInput) searchInput.value = '';
+    displayProducts();
+    updateProductsCount();
+    updatePagination();
+};
+
+window.sortProducts = function() {
+    const sortSelect = document.getElementById('sortSelect');
+    if (!sortSelect) return;
+    
+    switch(sortSelect.value) {
+        case 'price-low':
+            filteredProducts.sort((a, b) => a.price - b.price);
+            break;
+        case 'price-high':
+            filteredProducts.sort((a, b) => b.price - a.price);
+            break;
+        case 'rating':
+            filteredProducts.sort((a, b) => b.rating - a.rating);
+            break;
+        default:
+            filteredProducts.sort((a, b) => a.id - b.id);
+    }
+    
+    displayProducts();
+};
+
+function updateProductsCount() {
+    const productsCount = document.getElementById('productsCount');
+    if (productsCount) {
+        productsCount.textContent = `${filteredProducts.length} Products`;
+    }
+}
+
+function updatePagination() {
+    const pagination = document.getElementById('pagination');
+    if (!pagination) return;
+    
+    const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+    
+    if (totalPages <= 1) {
+        pagination.style.display = 'none';
+        return;
+    }
+    
+    pagination.style.display = 'flex';
+    
+    let paginationHTML = '';
+    
+    // Previous button
+    paginationHTML += `
+        <a href="#" class="page-link prev ${currentPage === 1 ? 'disabled' : ''}" onclick="changePage(${currentPage - 1}); return false;">
+            <i class="fas fa-chevron-left"></i>
+        </a>
+    `;
+    
+    // Page numbers
+    const maxVisiblePages = 5;
+    let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
+    let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+    
+    if (endPage - startPage + 1 < maxVisiblePages) {
+        startPage = Math.max(1, endPage - maxVisiblePages + 1);
+    }
+    
+    for (let i = startPage; i <= endPage; i++) {
+        paginationHTML += `
+            <a href="#" class="page-link ${i === currentPage ? 'active' : ''}" onclick="changePage(${i}); return false;">
+                ${i}
+            </a>
+        `;
+    }
+    
+    // Next button
+    paginationHTML += `
+        <a href="#" class="page-link next ${currentPage === totalPages ? 'disabled' : ''}" onclick="changePage(${currentPage + 1}); return false;">
+            <i class="fas fa-chevron-right"></i>
+        </a>
+    `;
+    
+    pagination.innerHTML = paginationHTML;
+}
+
+window.changePage = function(page) {
+    if (page < 1 || page > Math.ceil(filteredProducts.length / productsPerPage)) return;
+    
+    currentPage = page;
+    displayProducts();
+    updatePagination();
+    
+    // Scroll to top of products grid
+    const productsGrid = document.getElementById('productsGrid');
+    if (productsGrid) {
+        productsGrid.scrollIntoView({ behavior: 'smooth' });
+    }
+};
+
+function initFilters() {
+    // Simple filter initialization
+    console.log('Filters initialized');
+}
+
+function initPriceSlider() {
+    // Simple price slider initialization
+    console.log('Price slider initialized');
+}
+</script>
+</body>
+</html>
